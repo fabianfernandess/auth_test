@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: trading-platform
+  datasource:
+    url: jdbc:mysql://localhost:3306/auth_test
+    username: root
+    password: Fabian@1999
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+  kafka:
+    bootstrap-servers: ${KAFKA_HOST:localhost:9092}
+  mail:
+    host: ${MAIL_HOST:smtp.mail-trap.io}
+    port: ${MAIL_PORT:2525}
+    username: ${MAIL_USER:user}
+    password: ${MAIL_PASS:pass}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.transport.protocol: smtp
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: 'health,info,metrics,prometheus'
+
+jwt:
+  secret: ${JWT_SECRET:a-very-long-secret-key-that-should-be-in-an-environment-variable}
+  expiration: 3600000 # 1 hour in milliseconds
